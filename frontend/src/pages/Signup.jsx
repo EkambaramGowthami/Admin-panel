@@ -65,6 +65,10 @@ export default function Signup() {
       });
 
       localStorage.setItem("token", data.token);
+      console.log(coords.lat);
+      console.log(coords.lng);
+      localStorage.setItem("latitude",coords.lat);
+      localStorage.setItem("langitude",coords.lng);
       nav("/");
     } catch (err) {
       alert(err.response?.data?.message || "Error");
@@ -78,8 +82,6 @@ export default function Signup() {
         className="bg-white shadow-lg rounded-lg p-8 w-full max-w-md space-y-6"
       >
         <h3 className="text-2xl font-bold text-center text-blue-600">Sign Up</h3>
-
-        {/* Name */}
         <div className="flex flex-col">
           <label className="mb-1 text-gray-600">Name</label>
           <input

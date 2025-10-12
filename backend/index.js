@@ -16,6 +16,7 @@ const __dirname = path.dirname(__filename);
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/api/auth", authRoutes);
 app.use("/api/reports", reportRoutes);
+
 const PORT = process.env.PORT || 5000;
 mongoose.connect(process.env.MONGO_URL || "mongodb+srv://username:ZMtJx4JSx*dMa.c@cluster0.cas0l.mongodb.net/peekuthon").then(() => {
         console.log("MongoDB connected");

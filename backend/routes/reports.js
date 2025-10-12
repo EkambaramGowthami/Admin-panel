@@ -230,6 +230,32 @@ router.get("/staff/:category/:id", auth, async (req, res) => {
     res.status(500).json({ message: "Server error", error: err.message });
   }
 });
+router.post("/assign", auth, async (req, res) => {
+  try {
+    console.log("Assign route accessed");
+    const { reportId, staffId } = req.body;
+    if (req.user.role !== "admin") {
+      return res.status(403).json({ message: "Only admin can assign reports" });
+    }
+    const report = await Report.findById(reportId);
+    const staff = await User.findById(staffId);
+    if (!report) return res.status(404).json({ message: "Report not found" });
+    if (!staff) return res.status(404).json({ message: "Staff not found" });
+    if (staff.role !== "staff")
+      return res.status(400).json({ message: "User is not a staff member" });
+    report.assignedTo = staff._id;
+    report.status = "assigned";
+    await report.save();
+
+    res.status(200).json({
+      message: "Report successfully assigned to staff",
+      report
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+});
 
 router.get("/:id",auth,async (req,res) => {
   const { id } = req.params;

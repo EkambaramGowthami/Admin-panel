@@ -30,10 +30,11 @@ function Recenter({ center }){
 }
 export default function MapView({ center, reports, onBoundsChange }) {
   return (
-    <MapContainer center={center} zoom={13} style={{ height: "500px", width: "100%" }}>
+    <MapContainer center={center} zoom={18}  style={{ height: "100%", width: "100%" }} className="rounded-xl shadow-xl">
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        className="rounded-2xl"
       />
 
       {Array.isArray(reports) &&
